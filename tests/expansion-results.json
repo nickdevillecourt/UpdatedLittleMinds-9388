@@ -1,0 +1,33 @@
+{
+  "passed": [
+    "Six home destinations retain Maths/English and add Writing, History, Arts and Fern",
+    "Stage 1: all 10 wonders decode images and complete wrong/right keyboard quiz journeys",
+    "Stage 1: all 16 people decode images and complete wrong/right keyboard quiz journeys",
+    "Stage 2: all 10 wonders decode images and complete wrong/right keyboard quiz journeys",
+    "Stage 2: all 16 people decode images and complete wrong/right keyboard quiz journeys",
+    "Stage 3: all 10 wonders decode images and complete wrong/right keyboard quiz journeys",
+    "Stage 3: all 16 people decode images and complete wrong/right keyboard quiz journeys",
+    "Nine accessible geographic pins and both date-based timeline games are functional",
+    "Story themes persist; sentence expansion preserves child text; local grammar exercise supports retries",
+    "Essay scaffold needs confirmation before replacing a plan and resumes all three sections",
+    "AI-off makes no requests; typed local navigation and unscored pronunciation work without a microphone",
+    "Consent survives edits/reload; mocked AI UI sends only stage/section/question/excerpt and can read its reply; closing clears conversation",
+    "Mocked provider failure shows a recoverable error without losing the child\u2019s writing",
+    "Mocked read-aloud pause/resume/repeat/stop/speed/error work; changing learner clears repeat text",
+    "Optional button read-aloud survives navigation without overriding explicit playback; no child-facing external anchors",
+    "Pointer drawing and keyboard stamps/undo autosave; save/reload/notebook/SVG download work with child isolation",
+    "Real colouring outline and unfinished-picture challenge can be coloured and completed using keyboard tools",
+    "Stage 1: all four artist/style matches, shape pattern retries and paint mixing record progress",
+    "Stage 2: all four artist/style matches, shape pattern retries and paint mixing record progress",
+    "Stage 3: all four artist/style matches, shape pattern retries and paint mixing record progress",
+    "History and Arts records join progress, notebook, stars and new achievement badges",
+    "New world and Fern layouts fit 1440px without horizontal overflow",
+    "New world and Fern layouts fit 820px without horizontal overflow",
+    "New world and Fern layouts fit 390px without horizontal overflow",
+    "No browser runtime errors or microphone requests across expansion journeys",
+    "Unsupported speech browser has a disabled read control and explicit fallback"
+  ],
+  "browser_errors": [],
+  "ai_responses": "mocked; real gateway blocked by paid-plan requirement",
+  "audio": "mocked speech engine; no audible/device assessment"
+}

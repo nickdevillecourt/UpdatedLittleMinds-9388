@@ -1,0 +1,28 @@
+{
+  "passed": [
+    "Desktop home and navigation render without overflow",
+    "Parent PIN setup opens a native modal and gated dashboard",
+    "Create two separate child profiles with different ages and learning stages",
+    "Parent can override age-recommended stage and save settings",
+    "Wrong PIN rejected; Escape closes parent dialog",
+    "Stage 1 shows age-appropriate foundation activities",
+    "Visual objects, kind incorrect feedback, repeated attempts, stars and adaptive level increase",
+    "Two interactive decomposition strategies demonstrate the same correct total",
+    "Number-line addition and subtraction with interactive forward/back steps",
+    "Supermarket enforces budget, totals quantities and checks exact UK-pound change",
+    "Younger learner builds phonics words visually and receives chunked hints",
+    "Reading story sequencing and comprehension are playable",
+    "Story ingredients, original child writing and notebook persistence",
+    "Older-stage equal-sharing/group construction and division checking",
+    "Fraction slices support keyboard selection and exact numerator checking",
+    "Older writing tasks, constructive rule-based review and separate saved writing",
+    "Five-round topic assessment, results and adaptive difficulty saved",
+    "Profiles, active child, scores, activity history and writing survive reload",
+    "Parent reviews per-child topic summaries, test records and strengths/practice indicators",
+    "Tablet navigation, responsive layout and interactive maths without overflow",
+    "Mobile navigation, responsive layout and interactive maths without overflow",
+    "No browser runtime errors during the tested learning journey"
+  ],
+  "browser_errors": [],
+  "records": 22
+}

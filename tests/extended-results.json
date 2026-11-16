@@ -1,0 +1,18 @@
+{
+  "passed": [
+    "Hundreds, tens and units build a three-digit number correctly",
+    "Stage 2 multiplication AND division checked using equal groups",
+    "Stage 2 shopping uses decimal prices and exact change",
+    "Stage 2 reading includes comprehension or inference",
+    "Stage 3 multiplication AND division checked using equal groups",
+    "Stage 3 shopping uses decimal prices and exact change",
+    "Stage 3 reading includes comprehension or inference",
+    "Older spelling word with duplicate letters works without audio",
+    "Writing plan is saved alongside original writing",
+    "All 13 activity layouts have no horizontal overflow at 820px; shopping controls meet 44px",
+    "All 13 activity layouts have no horizontal overflow at 390px; shopping controls meet 44px",
+    "Private backup download contains stored family progress and writing",
+    "Profile deletion requires confirmation; removes only selected child records and writing"
+  ],
+  "errors": []
+}

@@ -1,0 +1,30 @@
+{
+  "passed": [
+    "Legacy browser family migrates without resetting profiles; three open trail stops appear",
+    "Stage 1 number bonds support wrong-answer hints, keyboard planting and exact checks",
+    "Stage 1 beginning AND ending sound choices work without audio, with supportive digraph clues",
+    "Stage 2 number bonds support wrong-answer hints, keyboard planting and exact checks",
+    "Stage 2 beginning AND ending sound choices work without audio, with supportive digraph clues",
+    "Stage 3 number bonds support wrong-answer hints, keyboard planting and exact checks",
+    "Stage 3 beginning AND ending sound choices work without audio, with supportive digraph clues",
+    "Higher challenge bonds count in tens to 100 with exact complementary parts",
+    "New number-bond activity records a complete five-round topic check",
+    "Daily trail remains stable through practice and reload; free activity library stays accessible",
+    "Unfinished story text and ingredients autosave and resume after navigation and reload",
+    "Writing plan, text and selected task resume; unfinished work is isolated per child",
+    "Starting fresh requires confirmation and only removes the unfinished draft",
+    "Completed notebook saves remove resume drafts without duplicating saved creations",
+    "Successful practice and saved creativity mark trail stops, with no locked stops",
+    "Parent recommendations explain recent first-attempt evidence and its limits",
+    "Malformed, foreign-reference and oversized imports are rejected without changing current data",
+    "Valid backup previews counts; cancel leaves profiles, progress, creations and PIN untouched",
+    "Storage-full restore fails atomically without replacing the current family",
+    "Confirmed restore retains current PIN, persists profiles and resumes imported unfinished work",
+    "Autosave failure is clearly reported and recovers when browser storage is writable",
+    "Improved home and both new games fit 1440px, with 44px or larger answer targets",
+    "Improved home and both new games fit 820px, with 44px or larger answer targets",
+    "Improved home and both new games fit 390px, with 44px or larger answer targets",
+    "No browser runtime errors in the improvement journeys"
+  ],
+  "browser_errors": []
+}
