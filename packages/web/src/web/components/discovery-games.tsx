@@ -60,7 +60,7 @@ export function TenFrame({stage,level,success,check}: Props) {
 }
 export function SoundDetective({stage,level,success,check}: Props) {
   const [q] = useState(()=>{
-    const bank=soundWords[stage-1]!;
+    const bank=soundWords[Math.min(2,stage-1)]!;
     return bank[rand(0, Math.min(bank.length-1,1+level))]!;
   });
   const [options] = useState(()=>shuffle(q.choices));

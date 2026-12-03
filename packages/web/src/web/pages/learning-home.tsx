@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/prefer-tag-over-role -- Saved art is an accessible SVG vector image. */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   Blocks,
@@ -30,6 +30,10 @@ import { SpeechProvider, SpeechControls } from "../components/speech";
 import { HistoryWorld } from "../components/history-world";
 import { ArtsWorld, ArtPreview } from "../components/arts-world";
 import { WritingHub } from "../components/writing-guides";
+import { PersonalWorkspaces } from "../components/personal-workspaces";
+import { InvestigationActivity } from "../components/investigation-studio";
+import { isInvestigation } from "../lib/investigations";
+import { PwaControls } from "../components/pwa-controls";
 import { FernCompanion } from "../components/fern-companion";
 import { extraTopics } from "../lib/education";
 import { AdventureArt, Fox, WorldArt } from "../components/art";
@@ -37,9 +41,13 @@ import { ParentArea, ParentGate } from "../components/family";
 import { DialogFrame } from "../components/dialog-frame";
 import {
   activities,
+  activitiesForStage,
+  type Stage,
   assessment,
   levelFor,
   loadFamily,
+  storageBlocked,
+  storageFailure,
   stages,
   STORAGE,
   type ActivityId,
@@ -56,6 +64,12 @@ const navs = [
   { id: "writing-hub", label: "Writing Studio", icon: Pencil },
   { id: "history", label: "History & Wonders", icon: Compass },
   { id: "arts", label: "Arts & Creativity", icon: Sparkles },
+  { id: "science", label: "Science & Nature", icon: Leaf },
+  { id: "discovery", label: "Personal Discovery", icon: Compass },
+  { id: "journal", label: "My Journal", icon: Pencil },
+  { id: "projects", label: "Better Ideas Projects", icon: Leaf },
+  { id: "essay", label: "Essay Studio", icon: BookOpen },
+  { id: "portfolio", label: "My Portfolio", icon: Compass },
   { id: "adventures", label: "My Adventures", icon: Compass },
   { id: "games", label: "Games & Challenges", icon: Gamepad2 },
   { id: "achievements", label: "My Achievements", icon: Medal },
@@ -92,6 +106,12 @@ function LearningExperience() {
   const [storageError, setStorageError] = useState("");
   const [filter, setFilter] = useState("All adventures");
   useEffect(() => {
+    if (storageBlocked) {
+      setStorageError(
+        `Existing browser data is protected and has not been overwritten. ${storageFailure} Export the original data before recovery.`,
+      );
+      return;
+    }
     try {
       localStorage.setItem(STORAGE, JSON.stringify(family));
       setStorageError("");
@@ -101,7 +121,26 @@ function LearningExperience() {
       );
     }
   }, [family]);
-  const profile = family.profiles.find((p) => p.id === family.active) || family.profiles[0]!;
+  const selectedProfile =
+    family.profiles.find((p) => p.id === family.active) || family.profiles[0]!;
+  const [exploration, setExploration] = useState<{
+    learner: string;
+    startingStage: Stage;
+    stage: Stage;
+  } | null>(null);
+  const activeExploration =
+    exploration?.learner === selectedProfile.id &&
+    exploration.startingStage === selectedProfile.stage
+      ? exploration.stage
+      : undefined;
+  const profile = useMemo(
+    () => (activeExploration ? { ...selectedProfile, stage: activeExploration } : selectedProfile),
+    [activeExploration, selectedProfile],
+  );
+  const updateParent = (update: (f: Family) => Family) => {
+    setExploration(null);
+    setFamily(update);
+  };
   const records = family.records.filter((r) => r.child === profile.id);
   const stars = records.reduce((n, r) => n + r.stars, 0);
   const solved = records.filter((r) => r.correct);
@@ -113,20 +152,16 @@ function LearningExperience() {
   const todayTopics = new Set(
     solved.filter((r) => new Date(r.time).toDateString() === today).map((r) => r.topic),
   );
-  const discoveryDays = new Set(solved.map((r) => localDay(new Date(r.time))));
-  let streak = 0;
-  const streakDay = new Date();
-  if (!discoveryDays.has(localDay(streakDay))) streakDay.setDate(streakDay.getDate() - 1);
-  while (discoveryDays.has(localDay(streakDay))) {
-    streak++;
-    streakDay.setDate(streakDay.getDate() - 1);
-  }
-  const available = activities.filter((a) => a.min <= profile.stage);
+  const available = activitiesForStage(profile.stage);
   const ranked = recommendations(family.records, profile);
   const recommended = ranked.map((r) => r.activity);
   const day = localDay();
   const storedTrail = family.trails?.find(
-    (t) => t.child === profile.id && t.day === day && t.stage === profile.stage,
+    (t) =>
+      t.child === profile.id &&
+      t.day === day &&
+      t.stage === profile.stage &&
+      t.stops.every((id) => available.some((a) => a.id === id)),
   );
   const trail = storedTrail ?? makeTrail(family, profile);
   useEffect(() => {
@@ -228,6 +263,17 @@ function LearningExperience() {
     },
   ];
   function open(id: ActivityId, isTest = false) {
+    if (!available.some((a) => a.id === id)) {
+      const destination = ([1, 2, 3, 4, 5] as const).find((stage) =>
+        activitiesForStage(stage).some((a) => a.id === id),
+      );
+      if (!destination) return;
+      setExploration({
+        learner: profile.id,
+        startingStage: selectedProfile.stage,
+        stage: destination,
+      });
+    }
     setCurrent(id);
     setTest(isTest);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -245,7 +291,14 @@ function LearningExperience() {
       ...v,
       records: [
         ...v.records,
-        { ...r, id: crypto.randomUUID(), child: profile.id, time: new Date().toISOString() },
+        {
+          ...r,
+          stage: profile.stage,
+          level: Math.min(2, r.level),
+          id: crypto.randomUUID(),
+          child: profile.id,
+          time: new Date().toISOString(),
+        },
       ],
     }));
   }
@@ -266,7 +319,7 @@ function LearningExperience() {
             <Icon size={28} strokeWidth={1.7} />
           </div>
           <span className="activity-meta">
-            {a.subject.toUpperCase()} · STAGE {profile.stage}
+            {a.subject.toUpperCase()} · {a.id === "story" || a.id === "writing" ? "ALL STAGES" : `STAGE ${profile.stage}`}
           </span>
           <h3>{a.title}</h3>
           <p>{a.desc}</p>
@@ -275,11 +328,15 @@ function LearningExperience() {
             <ArrowRight size={19} />
           </span>
         </button>
-        {checks && a.id !== "story" && a.id !== "writing" && a.id !== "reading" && (
-          <button className="test-link" onClick={() => open(a.id, true)}>
-            Try a 5-discovery topic check <ArrowRight size={15} />
-          </button>
-        )}
+        {checks &&
+          !isInvestigation(a.id) &&
+          a.id !== "story" &&
+          a.id !== "writing" &&
+          a.id !== "reading" && (
+            <button className="test-link" onClick={() => open(a.id, true)}>
+              Try a 5-discovery topic check <ArrowRight size={15} />
+            </button>
+          )}
       </article>
     );
   }
@@ -308,7 +365,7 @@ function LearningExperience() {
     ) : null;
   }
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${profile.stage >= 4 ? "advanced-stage" : ""}`}>
       <aside className="sidebar">
         <button className="brand" onClick={() => navigate("home")}>
           <div className="brand-symbol">
@@ -386,9 +443,13 @@ function LearningExperience() {
                 id="child-switch"
                 value={profile.id}
                 onChange={(e) => {
+                  setExploration(null);
                   setFern(null);
-                  setFamily((v) => ({ ...v, active: e.target.value }));
+                  const learner = e.currentTarget.value;
+                  setFamily((v) => ({ ...v, active: learner }));
                   setCurrent(null);
+                  setHelp(false);
+                  setFilter("All adventures");
                   setUnlocked(false);
                   if (page === "parent") setPage("home");
                 }}
@@ -403,36 +464,151 @@ function LearningExperience() {
             </div>
           </div>
         </header>
-        <SpeechControls scope={`${profile.id}-${page}-${current ?? ""}`} />
+        <SpeechControls scope={`${profile.id}-${profile.stage}-${page}-${current ?? ""}`} />
         <main>
+          <PwaControls parent={page === "parent" && unlocked} />
+          {page !== "parent" && (
+            <label className="exploration-select">
+              Explore a learning stage
+              <select
+                aria-label="Explore a learning stage"
+                value={profile.stage}
+                onChange={(e) => {
+                  setExploration({
+                    learner: selectedProfile.id,
+                    startingStage: selectedProfile.stage,
+                    stage: Number(e.currentTarget.value) as Stage,
+                  });
+                  setCurrent(null);
+                  setFern(null);
+                  setFilter("All adventures");
+                }}
+              >
+                {stages.map((s, i) => (
+                  <option key={s} value={i + 1}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <small>
+                Starting stage: {selectedProfile.stage}. Explore freely — revisiting is not a
+                setback.
+              </small>
+            </label>
+          )}
           {storageError && (
             <p className="storage-error" role="alert">
               {storageError}
+              {storageBlocked && (
+                <button
+                  className="secondary"
+                  onClick={() => {
+                    const raw = localStorage.getItem(STORAGE);
+                    if (!raw) return;
+                    const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "little-minds-original-recovery.json";
+                    a.click();
+                    URL.revokeObjectURL(url);
+                  }}
+                >
+                  Export protected original data
+                </button>
+              )}
             </p>
           )}
-          {current ? (
-            <Activity
-              key={`${current}-${profile.id}-${test}`}
-              id={current}
+          {!current && ["history", "arts", "science", "discovery"].includes(page) && (
+            <section aria-label="Activities for this stage" className="stage-challenges">
+              <div className="section-title">
+                <h2>
+                  {
+                    available.find(
+                      (a) =>
+                        isInvestigation(a.id) &&
+                        a.subject ===
+                          (
+                            {
+                              history: "History",
+                              arts: "Arts",
+                              science: "Science & Nature",
+                              discovery: "Personal Discovery",
+                            } as Record<string, string>
+                          )[page],
+                    )?.subject
+                  }{" "}
+                  · Stage {profile.stage} challenge
+                </h2>
+              </div>
+              <div className="activity-grid">
+                {available
+                  .filter(
+                    (a) =>
+                      isInvestigation(a.id) &&
+                      a.subject ===
+                        (
+                          {
+                            history: "History",
+                            arts: "Arts",
+                            science: "Science & Nature",
+                            discovery: "Personal Discovery",
+                          } as Record<string, string>
+                        )[page],
+                  )
+                  .map((a) => activityCard(a))}
+              </div>
+            </section>
+          )}
+          {!current && page === "writing-hub" && (
+            <button className="primary" onClick={() => navigate("essay")}>
+              Open dedicated Essay Studio
+            </button>
+          )}
+          {!current && ["journal", "projects", "essay", "portfolio"].includes(page) ? (
+            <PersonalWorkspaces
+              key={`${profile.id}-${page}`}
+              family={family}
               profile={profile}
-              level={levelFor(
-                family.records,
-                profile.id,
-                activities.find((a) => a.id === current)!.topic,
-              )}
-              test={test}
-              onBack={() => setCurrent(null)}
-              onRecord={record}
-              onDraft={draft}
-              unfinished={unfinished.find((d) => d.kind === current)}
-              onUnfinished={autosave}
-              onHelp={(question, context) => setFern({ question, context })}
+              update={setFamily}
+              mode={page as "journal" | "projects" | "essay" | "portfolio"}
             />
+          ) : null}
+          {current ? (
+            isInvestigation(current) ? (
+              <InvestigationActivity
+                key={`${current}-${profile.id}-${profile.stage}`}
+                id={current}
+                profile={profile}
+                family={family}
+                update={setFamily}
+                onBack={() => setCurrent(null)}
+                onRecord={record}
+              />
+            ) : (
+              <Activity
+                key={`${current}-${profile.id}-${profile.stage}-${test}`}
+                id={current}
+                profile={profile}
+                level={levelFor(
+                  family.records,
+                  profile.id,
+                  activities.find((a) => a.id === current)!.topic,
+                  profile.stage,
+                )}
+                test={test}
+                onBack={() => setCurrent(null)}
+                onRecord={record}
+                onDraft={draft}
+                unfinished={unfinished.find((d) => d.kind === current)}
+                onUnfinished={autosave}
+                onHelp={(question, context) => setFern({ question, context })}
+              />
+            )
           ) : page === "parent" && unlocked ? (
             <ParentArea
               family={family}
-              update={setFamily}
-              profile={profile}
+              update={updateParent}
+              profile={selectedProfile}
               onOpen={(id) => open(id as ActivityId)}
               onLock={() => {
                 setUnlocked(false);
@@ -441,18 +617,19 @@ function LearningExperience() {
             />
           ) : page === "history" ? (
             <HistoryWorld
-              key={profile.id}
+              key={`${profile.id}-${profile.stage}`}
               stage={profile.stage}
+              researchAllowed={!!profile.researchAllowed}
               onRecord={record}
               onHelp={(question, context) => setFern({ question, context })}
             />
           ) : page === "arts" ? (
             <ArtsWorld
-              key={profile.id}
+              key={`${profile.id}-${profile.stage}`}
               stage={profile.stage}
               saved={savedArt}
               childId={profile.id}
-              collectionFull={(family.savedArt?.length ?? 0)>=100}
+              collectionFull={(family.savedArt?.length ?? 0) >= 100}
               onSave={(title, strokes) =>
                 setFamily((v) => ({
                   ...v,
@@ -498,8 +675,9 @@ function LearningExperience() {
                     BIG ADVENTURES START SMALL
                   </span>
                   <h2>
-                    A little curiosity.
-                    <br />A whole lot of possibility.
+                    What problems
+                    <br />
+                    can we solve?
                   </h2>
                   <p>
                     Build, explore, imagine and grow.
@@ -665,7 +843,6 @@ function LearningExperience() {
                 </button>
               </section>
               <p className="learning-streak">
-                {streak ? `${streak} discovery ${streak === 1 ? "day" : "days"} in a row. ` : ""}
                 Little discoveries count. A day off is fine—nothing gets locked.
               </p>
               <div className="home-lower">
@@ -741,9 +918,7 @@ function LearningExperience() {
                         : "Hands-on adventures and short topic checks, all at your pace."}
                   </p>
                 </div>
-                <span className="stage-pill">
-                  Stage {profile.stage} · Age {profile.age}
-                </span>
+                <span className="stage-pill">{stages[profile.stage - 1]}</span>
               </div>
               <div className="world-intro">
                 <Fox />
@@ -756,14 +931,22 @@ function LearningExperience() {
                         : "“Trying again is a superpower.”"}
                   </h3>
                   <p>
-                    Three first-try successes gently raise the challenge. Two missed attempts bring
-                    back easier examples. Your learning stage stays under parent control.
+                    Each stage has a different set of challenges. Switch stages to explore another
+                    lineup. Short practice games adjust examples as you go.
                   </p>
                 </div>
               </div>
               {page === "games" && (
                 <div className="tabs">
-                  {["All adventures", "Maths", "English"].map((f) => (
+                  {[
+                    "All adventures",
+                    "Maths",
+                    "English",
+                    "Science & Nature",
+                    "History",
+                    "Arts",
+                    "Personal Discovery",
+                  ].map((f) => (
                     <button
                       key={f}
                       className={filter === f ? "selected" : ""}
@@ -861,11 +1044,23 @@ function LearningExperience() {
                 </div>
               </div>
               <div className="summary-worlds">
-                {["Maths", "English"].map((subject) => (
+                {[
+                  "Maths",
+                  "English",
+                  "Science & Nature",
+                  "History",
+                  "Arts",
+                  "Personal Discovery",
+                ].map((subject) => (
                   <div className="progress-panel" key={subject}>
                     <h2>{subject} world</h2>
-                    {available
-                      .filter((a) => a.subject === subject)
+                    {activities
+                      .filter(
+                        (a) =>
+                          a.subject === subject &&
+                          (available.some((item) => item.id === a.id) ||
+                            records.some((r) => r.topic === a.topic)),
+                      )
                       .map((a) => {
                         const r = records.filter((x) => x.topic === a.topic);
                         return (
@@ -898,9 +1093,7 @@ function LearningExperience() {
                     <button
                       className="topic-row progress-topic"
                       key={a.id}
-                      onClick={() =>
-                        navigate(a.id === "history" || a.id === "people" ? "history" : "arts")
-                      }
+                      onClick={() => navigate(a.subject === "History" ? "history" : "arts")}
                     >
                       <div>
                         <strong>{a.topic}</strong>
@@ -986,7 +1179,7 @@ function LearningExperience() {
           <span>Made for learning, not racing.</span>
         </footer>
       </div>
-      {!fern && page !== "parent" && (
+      {!fern && page !== "parent" && page !== "journal" && (
         <button
           className="fern-trigger"
           onClick={() =>
@@ -1031,6 +1224,7 @@ function LearningExperience() {
           onUnlock={() => {
             setGate(false);
             setUnlocked(true);
+            setExploration(null);
             setPage("parent");
           }}
         />

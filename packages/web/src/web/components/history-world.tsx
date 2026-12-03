@@ -4,13 +4,21 @@ import { people, wonders, type KnowledgeCard } from "../lib/education";
 import { mediaCredits } from "../lib/media-credits";
 import { shuffle, type RecordEntry, type Stage } from "../lib/learning";
 import { ReadButton } from "./speech";
+import {
+  civilisations,
+  resourcesFor,
+  type Civilisation,
+  type Resource,
+} from "../lib/history-resources";
 type RecordFn = (r: Omit<RecordEntry, "id" | "child" | "time">) => void;
 export function HistoryWorld({
   stage,
   onRecord,
   onHelp,
+  researchAllowed = false,
 }: {
   stage: Stage;
+  researchAllowed?: boolean;
   onRecord: RecordFn;
   onHelp: (question: string, context: string) => void;
 }) {
@@ -18,19 +26,39 @@ export function HistoryWorld({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All people");
   const [selected, setSelected] = useState<KnowledgeCard | null>(null);
+  const [civ, setCiv] = useState<Civilisation | null>(null);
   function choose(card: KnowledgeCard) {
     setSelected(card);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
   if (selected)
     return (
-      <KnowledgeDetail
-        key={selected.id}
-        card={selected}
+      <>
+        <KnowledgeDetail
+          key={selected.id}
+          card={selected}
+          stage={stage}
+          onBack={() => setSelected(null)}
+          onRecord={onRecord}
+          onHelp={onHelp}
+        />
+        <ExploreFurther
+          title={selected.title}
+          resources={resourcesFor(selected.id)}
+          stage={stage}
+          researchAllowed={researchAllowed}
+        />
+      </>
+    );
+  if (civ)
+    return (
+      <CivilisationDetail
+        key={civ.id}
+        civ={civ}
         stage={stage}
-        onBack={() => setSelected(null)}
+        researchAllowed={researchAllowed}
+        onBack={() => setCiv(null)}
         onRecord={onRecord}
-        onHelp={onHelp}
       />
     );
   const cards = (tab === "People" ? people : wonders).filter(
@@ -44,12 +72,13 @@ export function HistoryWorld({
         <div>
           <span className="eyebrow">PLACES · PEOPLE · QUESTIONS</span>
           <h1>Every place has a story.</h1>
-          <p>Explore wonders, meet curious thinkers, and investigate clues from the past.</p>
+          <p>Browse the shared history library or try the stage challenge above.
+            The library includes optional checks to use when reading about a topic.</p>
         </div>
         <Globe2 size={42} />
       </div>
       <div className="tabs">
-        {["Wonders", "People", "Timeline challenge"].map((t) => (
+        {["Wonders", "People", "Civilisations", "Timeline challenge"].map((t) => (
           <button
             key={t}
             className={tab === t ? "selected" : ""}
@@ -65,6 +94,38 @@ export function HistoryWorld({
       </div>
       {tab === "Timeline challenge" ? (
         <TimelineLab stage={stage} onRecord={onRecord} />
+      ) : tab === "Civilisations" ? (
+        <section className="civilisation-list">
+          <p>
+            Eleven civilisations from five continents. Each one shows what the evidence is, what
+            historians still debate, and where to explore further.
+          </p>
+          <div className="knowledge-grid">
+            {civilisations.map((c) => (
+              <button
+                className="knowledge-card civ-card"
+                key={c.id}
+                aria-label={`Investigate ${c.title}`}
+                type="button"
+                onClick={() => {
+                  setCiv(c);
+                  window.scrollTo({ top: 0, behavior: "instant" });
+                }}
+              >
+                <span>
+                  <small>
+                    {c.region} · {c.dates}
+                  </small>
+                  <strong>{c.title}</strong>
+                  <p>{c.overview}</p>
+                  <span className="world-link">
+                    Investigate the evidence <ArrowRight size={17} />
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
       ) : (
         <>
           <div className="explorer-tools">
@@ -193,7 +254,7 @@ function KnowledgeDetail({
   const [finished, setFinished] = useState(false);
   const [options, setOptions] = useState(() => shuffle([0, 1, 2]));
   const q = card.questions[index]!;
-  const count = stage;
+  const count = Math.min(stage, card.questions.length);
   const credit = mediaCredits.find((c) => c.image === card.image);
   const article = stage === 1 ? card.intro + " " + card.facts[0] : card.intro + " " + card.story;
   function check() {
@@ -204,7 +265,7 @@ function KnowledgeDetail({
       correct,
       firstTry: attempt === 0,
       kind: "practice",
-      level: stage - 1,
+      level: Math.min(2, stage - 1),
       stars: correct ? (attempt ? 3 : 5) : attempt ? 0 : 1,
     });
     setSuccess(correct);
@@ -363,7 +424,7 @@ function TimelineLab({ stage, onRecord }: { stage: Stage; onRecord: RecordFn }) 
       correct,
       firstTry: tries === 0,
       kind: "practice",
-      level: stage - 1,
+      level: Math.min(2, stage - 1),
       stars: correct ? (tries ? 3 : 5) : tries ? 0 : 1,
     });
     setDone(correct);
@@ -418,6 +479,178 @@ function TimelineLab({ stage, onRecord }: { stage: Stage; onRecord: RecordFn }) 
         Check my timeline
       </button>
       {feedback && <output className="feedback good">{feedback}</output>}
+    </section>
+  );
+}
+
+export function ExploreFurther({
+  title,
+  resources,
+  stage,
+  researchAllowed,
+}: {
+  title: string;
+  resources: Resource[];
+  stage: Stage;
+  researchAllowed: boolean;
+}) {
+  return (
+    <section className="research-workspace explore-further" aria-label="Explore further">
+      <h2>Explore Further</h2>
+      <p>
+        {stage <= 2
+          ? `Explore ${title} with a grown-up. Look at the pictures and objects together.`
+          : stage === 3
+            ? `Compare these sources with what you learned about ${title}. Do they agree?`
+            : `Compare these sources with this topic’s claims. Who wrote each one, for whom, and what remains uncertain?`}
+      </p>
+      {!researchAllowed && (
+        <p className="research-off">
+          External links are switched off. A grown-up can enable curated research links in the
+          Parent Area. You can still read about each source here.
+        </p>
+      )}
+      <ul className="resource-list">
+        {resources.map((r) => (
+          <li key={r.url + r.title}>
+            <small>
+              {r.kind} · {r.org}
+            </small>
+            <strong>{r.title}</strong>
+            <p>
+              <b>Why it is useful:</b> {r.useful}
+            </p>
+            <p>{r.explanation}</p>
+            {researchAllowed && (
+              <a
+                className="secondary"
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  if (
+                    !window.confirm(
+                      `Open ${r.org} in a new tab? It is an outside website with its own privacy rules.`,
+                    )
+                  )
+                    e.preventDefault();
+                }}
+              >
+                Open {r.org}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      {!resources.length && <p>No checked resources for this topic yet.</p>}
+    </section>
+  );
+}
+function CivilisationDetail({
+  civ,
+  stage,
+  researchAllowed,
+  onBack,
+  onRecord,
+}: {
+  civ: Civilisation;
+  stage: Stage;
+  researchAllowed: boolean;
+  onBack: () => void;
+  onRecord: RecordFn;
+}) {
+  const [options] = useState(() => shuffle([civ.claim, ...civ.evidence.slice(0, 2)]));
+  const [choice, setChoice] = useState<string | null>(null);
+  const [tries, setTries] = useState(0);
+  const [done, setDone] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  function check() {
+    if (!choice || done) return;
+    const correct = choice === civ.claim;
+    onRecord({
+      topic: "Civilisations & evidence",
+      correct,
+      firstTry: tries === 0,
+      kind: "practice",
+      level: Math.min(2, Math.max(0, stage - 3)),
+      stars: correct ? (tries ? 3 : 5) : tries ? 0 : 1,
+    });
+    setDone(correct);
+    setTries((v) => v + 1);
+    setFeedback(
+      correct
+        ? `Yes—“${civ.claim}” is an interpretation. It might be argued from evidence, but it is not something archaeologists can directly see or dig up.`
+        : "That one is a piece of evidence people can actually find or read. Look for the statement that is an opinion or an explanation.",
+    );
+  }
+  const prompt = stage >= 4 ? civ.advanced : civ.question;
+  return (
+    <section className="knowledge-detail">
+      <button className="back" onClick={onBack}>
+        <ArrowLeft size={18} />
+        Back to civilisations
+      </button>
+      <div className="civ-hero">
+        <span className="eyebrow">CIVILISATION · {civ.dates.toUpperCase()}</span>
+        <h1>{civ.title}</h1>
+        <p>{civ.region}</p>
+        <p>{civ.overview}</p>
+        <ReadButton text={civ.title + ". " + civ.overview} label="Read this introduction" />
+      </div>
+      <div className="history-reading">
+        <section>
+          <h2>What evidence survives?</h2>
+          <ul>
+            {civ.evidence.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+          {stage >= 2 && (
+            <>
+              <h2>What do historians debate?</h2>
+              <p>{civ.debate}</p>
+            </>
+          )}
+        </section>
+        <aside className="explorer-challenge">
+          <Sparkles size={25} />
+          <h3>{stage >= 4 ? "Historian’s question" : "Think about it"}</h3>
+          <p>{prompt}</p>
+          <ReadButton text={prompt} label="Hear the question" />
+        </aside>
+      </div>
+      <section className="knowledge-quiz">
+        <h2>Evidence or interpretation?</h2>
+        <p>
+          {stage <= 2
+            ? "Two of these are things people found. One is somebody’s idea. Which is the idea?"
+            : "Two statements describe surviving evidence. Which one is an interpretation that needs an argument?"}
+        </p>
+        <div className="knowledge-choices">
+          {options.map((o) => (
+            <button
+              key={o}
+              className={`secondary ${choice === o ? "selected" : ""}`}
+              aria-pressed={choice === o}
+              disabled={done}
+              onClick={() => setChoice(o)}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+        <button className="primary" disabled={!choice || done} onClick={check}>
+          <Check size={18} />
+          Check my thinking
+        </button>
+        {feedback && <output className={`feedback ${done ? "good" : "hint"}`}>{feedback}</output>}
+      </section>
+      <ExploreFurther
+        title={civ.title}
+        resources={civ.resources}
+        stage={stage}
+        researchAllowed={researchAllowed}
+      />
     </section>
   );
 }

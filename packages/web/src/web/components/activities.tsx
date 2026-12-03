@@ -27,6 +27,8 @@ import {
 import { SoundDetective, TenFrame } from './discovery-games';
 import { StoryThemes, themePresets, WritingGuides } from './writing-guides';
 import { useReadAloud } from './speech';
+import { readingFor } from '../lib/reading-curriculum';
+import { writingFormats, writingPrompt, writingGuidance } from '../lib/writing-curriculum';
 import { Fox, ObjectArt as Illustration, PhonicsPicture } from "./art";
 function ObjectArt({ kind }: { kind: string }) {
   return ["sun", "night", "map", "dog", "train", "rain"].includes(kind) ? (
@@ -92,7 +94,7 @@ function makeQuestion(id: ActivityId, stage: number, level: number): Question {
     a,
     stage === 1 ? (id === "tricks" ? rand(4, 8) : rand(1, 5)) : rand(11, 25 + level * 10),
   );
-  const set = words[stage - 1]!;
+  const set = words[Math.min(2,stage - 1)]!;
   const w = set[rand(0, level === 0 ? Math.min(1, set.length - 1) : set.length - 1)]!;
   let target =
     stage === 1
@@ -136,7 +138,7 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
   const [plan, setPlan] = useState(unfinished?.plan ?? "");
   const [review, setReview] = useState("");
   const [saved, setSaved] = useState(false);
-  const [writingTask, setWritingTask] = useState(Math.min(unfinished?.writingTask ?? 0, profile.stage === 1 ? 1 : 2));
+  const [writingTask, setWritingTask] = useState(unfinished?.writingTask ?? 0);
   const [story, setStory] = useState(unfinished?.story ?? storyDefaults);
   const [theme,setTheme]=useState(unfinished?.theme ?? 'Adventure');
   const [resumed] = useState(!!unfinished);
@@ -162,52 +164,7 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
   const total = cart.reduce((n, c, i) => n + c * products[i]!.price, 0);
   const value = blocks.h * 100 + blocks.t * 10 + blocks.u;
   const denominator = profile.stage === 2 ? 4 : 8;
-  const reading =
-    profile.stage === 1
-      ? {
-          title: "Fern and the hat",
-          body: "Fern is a fox. Fern has a red hat. The wind blows. The hat lands in a tree! Pip the owl gets it. Fern says, “Thank you, Pip!”",
-          events: [
-            "The wind blows the hat away.",
-            "Pip gets the hat from the tree.",
-            "Fern thanks Pip.",
-          ],
-          question: "Who helps Fern get the hat?",
-          choices: ["Pip the owl", "The wind", "A fish"],
-          correct: 0,
-          hint: "Look for who gets the hat from the tree.",
-        }
-      : profile.stage === 2
-        ? {
-            title: "The little bridge",
-            body: "Fern wanted to bring apples to Pip. The stream was too wide to jump across. Fern found three strong branches and laid them over the water. She tested the bridge with one paw before crossing. Pip smiled and shared the apples with her.",
-            events: [
-              "Fern finds the stream is too wide.",
-              "Fern builds and tests a bridge.",
-              "Fern and Pip share the apples.",
-            ],
-            question: "Why did Fern test the bridge before crossing?",
-            choices: ["To check it was safe", "To wash the apples", "To make Pip laugh"],
-            correct: 0,
-            hint: "Fern put just one paw on it first. What was she checking?",
-          }
-        : {
-            title: "A light in the rain",
-            body: "By dusk, rain had blurred every signpost in the woodland. Fern tucked the last dry match into her pocket. Beside the river she found Pip, shivering under a leaf. Without a word, she handed over her scarf and built a lantern from an empty jar. Its warm light guided them both home. The next morning, a new scarf waited on Fern’s doorstep.",
-            events: [
-              "Fern finds Pip shivering by the river.",
-              "Fern shares her scarf and makes a lantern.",
-              "A new scarf arrives on Fern’s doorstep.",
-            ],
-            question: "What does the new scarf most likely suggest?",
-            choices: [
-              "Someone is thanking Fern for her kindness",
-              "Fern forgot where she left her scarf",
-              "The river makes scarves",
-            ],
-            correct: 0,
-            hint: "Think about Fern’s kindness and why someone might want to return it.",
-          };
+  const reading = readingFor(profile.stage);
   const [readingOptions] = useState(() => shuffle([0, 1, 2]));
   function speak(t: string) {
     audio.speak(t);
@@ -490,7 +447,7 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
                 </div>
               </div>
               <div className="controls">
-                {profile.stage === 3 && blockButton("h", 100, "Hundred")}
+                {profile.stage >= 3 && blockButton("h", 100, "Hundred")}
                 {profile.stage > 1 && blockButton("t", 10, "Ten")}
                 {blockButton("u", 1, "Unit")}
                 <button
@@ -865,7 +822,7 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
                   <h3>
                     {profile.stage === 1
                       ? q.word
-                      : `Clue: ${q.word[0]}${" _".repeat(q.word.length - 2)} ${q.word.at(-1)}`}
+                      : `Clue: ${q.word[0]}${" _".repeat(q.word.length - 2)} ${q.word.slice(-1)}`}
                   </h3>
                   <button className="secondary" onClick={() => speak(q.word)}>
                     <Volume2 size={19} />
@@ -1124,11 +1081,9 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
                 answers.
               </p>
               <div className="tabs">
-                {(profile.stage === 1
-                  ? ["Describe", "A sentence"]
-                  : profile.stage === 2
-                    ? ["Description", "A letter", "Instructions"]
-                    : ["Persuade", "A short essay", "Build suspense"]
+                {(profile.stage === 1 && writingTask < 2
+                  ? ["Describe", "A letter"]
+                  : writingFormats
                 ).map((t, i) => (
                   <button
                     className={writingTask === i ? "selected" : ""}
@@ -1146,28 +1101,10 @@ export function Activity({ id, profile, level, test = false, onBack, onRecord, o
                 <ObjectArt kind={writingTask === 0 ? "cat" : "book"} />
                 <div>
                   <h3>
-                    {profile.stage === 1
-                      ? writingTask === 0
-                        ? "Describe this friendly cat."
-                        : "Finish: “The cat likes to…”"
-                      : profile.stage === 2
-                        ? [
-                            "Describe a place you love.",
-                            "Write a thank-you letter to a friend.",
-                            "Explain how to make your favourite sandwich.",
-                          ][writingTask]
-                        : [
-                            "Persuade someone to protect a woodland.",
-                            "Should every school have a garden? Plan a short essay.",
-                            "Continue: “The door opened, but nobody was there…”",
-                          ][writingTask]}
+                    {writingPrompt(profile.stage,writingTask)}
                   </h3>
                   <p>
-                    {profile.stage === 1
-                      ? "Word bank: soft · playful · sleepy · whiskers · likes"
-                      : profile.stage === 2
-                        ? "Think about your reader. Use clear sentences and details."
-                        : "Plan your main idea, supporting details and a conclusion. Try linking ideas and varying sentence openings."}
+                    {writingGuidance(profile.stage)}
                   </p>
                 </div>
               </div>

@@ -27,12 +27,15 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: "prompt",
         injectRegister: false,
+        // Asset optimization changes icon bytes after manifest setup. Let the
+        // final precache scan fingerprint icons once from the built files.
+        includeManifestIcons: false,
         integration: { closeBundleOrder: "post" },
         manifest: {
           id: "/",
           name: "Little Minds Learning",
           short_name: "Little Minds",
-          description: "Maths, English, writing, history and creative adventures for little learners.",
+          description: "Five stages of games, creative projects and investigations for ages 4–16.",
           lang: "en-GB",
           start_url: "/",
           scope: "/",
@@ -48,7 +51,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           cacheId: "little-minds",
-          globPatterns: ["**/*.{js,css,html,png,jpg,jpeg,svg,ico,ttf,webmanifest,json}"],
+          globPatterns: ["**/*.{js,css,html,png,jpg,jpeg,svg,ico,ttf,json}"],
           globIgnores: ["**/*.map"],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           cleanupOutdatedCaches: true,

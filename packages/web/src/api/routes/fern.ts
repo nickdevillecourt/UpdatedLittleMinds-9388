@@ -16,7 +16,7 @@ export const fern = {
       z.object({
         consent: z.literal(true),
         session: z.string().uuid(),
-        stage: z.number().int().min(1).max(3),
+        stage: z.number().int().min(1).max(5),
         section: z.string().min(1).max(120),
         context: z.string().max(5000),
         question: z.string().trim().min(1).max(1200),

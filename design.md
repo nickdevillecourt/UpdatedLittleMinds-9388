@@ -1,4 +1,6 @@
 # Little Minds Learning — Design
+## Five-stage expansion — approved
+Preserve the ivory, forest, mint, ochre, Nunito and original artwork. Add private journal, research, project and investigation workspaces with generous readable text, dimensioned diagrams and clear evidence panels. Stages 4–5 use calmer laboratory layouts and fewer decorative illustrations; earlier stages keep storybook warmth. Exploration stage is a choice, not a performance label. Journal and open-ended reasoning have no stars or streak pressure.
 
 ## PWA extension
 Keep the current web design and local family data. Add a forest-green book app icon, standalone installation metadata, complete static learning precache, a quiet offline banner and grown-up-only install/update controls. Updates require an explicit reload; never interrupt writing or drawing. Do not cache API requests or AI conversations. Service workers run in production only so development previews do not become stale.

@@ -1,12 +1,12 @@
-import { activities, type Family, type Profile, type RecordEntry, type Trail } from './learning';
+import { activitiesForStage, type Family, type Profile, type RecordEntry, type Trail } from './learning';
 
 export function localDay(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
 }
 export function recommendations(records: RecordEntry[], profile: Profile, now = Date.now()) {
-  return activities.filter(a => a.min <= profile.stage).map(activity => {
+  return activitiesForStage(profile.stage).map(activity => {
     const creative = activity.id === 'story' || activity.id === 'writing';
-    const all = records.filter(r => r.child === profile.id && r.topic === activity.topic);
+    const all = records.filter(r => r.child === profile.id && r.topic === activity.topic && (r.stage === undefined || r.stage === profile.stage));
     // Only first attempts: a missed question's subsequent retries are not separate evidence.
     const recent = all.filter(r => r.kind !== 'creative' && r.firstTry).sort((a,b) => Date.parse(a.time)-Date.parse(b.time)).slice(-8);
     const wins = recent.filter(r => r.correct).length;

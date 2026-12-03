@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DialogFrame } from './dialog-frame';
 import { BackupRestore } from './backup-restore';
+import { suggestedStage } from "../lib/stages";
 import { recommendations } from '../lib/recommendations';
 import { extraTopics, people, wonders, artWorks } from '../lib/education';
 import { mediaCredits } from '../lib/media-credits';
@@ -126,6 +127,7 @@ export function ParentArea({
       setMessage("Add a first name or nickname.");
       return;
     }
+    if (edit === "new" && family.profiles.length >= 50) { setMessage("This browser family already has 50 profiles."); return; }
     const id = edit === "new" ? crypto.randomUUID() : edit!;
     const p = {
       id,
@@ -204,8 +206,8 @@ export function ParentArea({
           Edit {profile.name}’s profile
         </button>
         <button className="text-button remove-profile" onClick={()=>{
-          if(!window.confirm(`Remove ${profile.name}’s profile, progress and writing from this browser? This cannot be undone. Export a private backup first if needed.`))return;
-          update(v=>{const profiles=v.profiles.filter(p=>p.id!==profile.id);localStorage.removeItem(`little-minds-art-draft-${profile.id}`);return {...v,profiles:profiles.length?profiles:initial.profiles,active:profiles[0]?.id||initial.active,records:v.records.filter(r=>r.child!==profile.id),drafts:v.drafts.filter(d=>d.child!==profile.id),savedArt:(v.savedArt ?? []).filter(a=>a.child!==profile.id),unfinished:(v.unfinished ?? []).filter(d=>d.child!==profile.id),trails:(v.trails ?? []).filter(t=>t.child!==profile.id)};});
+          if(!window.confirm(`Remove ${profile.name}’s profile, progress, draft writing, artwork, journals and projects from this browser? This cannot be undone. Export a private backup first if needed.`))return;
+          update(v=>{const profiles=v.profiles.filter(p=>p.id!==profile.id);localStorage.removeItem(`little-minds-art-draft-${profile.id}`);return {...v,profiles:profiles.length?profiles:initial.profiles,active:profiles[0]?.id||initial.active,records:v.records.filter(r=>r.child!==profile.id),drafts:v.drafts.filter(d=>d.child!==profile.id),savedArt:(v.savedArt ?? []).filter(a=>a.child!==profile.id),unfinished:(v.unfinished ?? []).filter(d=>d.child!==profile.id),trails:(v.trails ?? []).filter(t=>t.child!==profile.id),workspaces:(v.workspaces??[]).filter(w=>w.child!==profile.id)};});
           setEdit(null);setMessage('The selected profile and its learning data were removed from this browser.');
         }}>Remove this profile & learning data</button>
       </div>
@@ -225,10 +227,10 @@ export function ParentArea({
                 onChange={(e) => {
                   const n = Number(e.target.value);
                   setAge(n);
-                  setStage(n <= 5 ? 1 : n <= 7 ? 2 : 3);
+                  setStage(suggestedStage(n));
                 }}
               >
-                {[4, 5, 6, 7, 8, 9, 10].map((n) => (
+                {[4, 5, 6, 7, 8, 9, 10,11,12,13,14,15,16].map((n) => (
                   <option key={n} value={n}>
                     {n} years
                   </option>
@@ -275,6 +277,7 @@ export function ParentArea({
         </output>
       )}
       <section className="privacy-panel ai-settings"><ShieldCheck size={28}/><div><h2>Fern’s online help</h2><p>Optional AI help sends this learner’s stage, selected activity excerpt and typed question to the AI provider. Profiles, progress and artwork remain browser-local. Avoid names, addresses and other private information in questions or writing excerpts. Provider retention terms may apply; AI can make mistakes.</p><p>AI requests use the app owner’s gateway and may incur usage charges. This app limits anonymous requests to 40 per hour and 150 per day per server process; these reset on restart and are not a billing cap. The PIN and local consent setting are not secure authentication.</p><label className="ai-consent-control"><input aria-label="Allow online AI help for this learner" type="checkbox" checked={!!profile.aiAllowed} onChange={e=>{const allowed=e.target.checked;update(v=>({...v,profiles:v.profiles.map(p=>p.id===profile.id?{...p,aiAllowed:allowed}:p)}));}}/>I allow online AI help for {profile.name}</label><p>Off by default. Read-aloud, word practice and every learning activity work without online AI. No microphone capture or pronunciation scoring is used.</p></div></section>
+      <section className="privacy-panel"><div><h2>External research and private work</h2><label><input aria-label="Allow curated external research" type="checkbox" checked={!!profile.researchAllowed} onChange={e=>{const allowed=e.target.checked;update(f=>({...f,profiles:f.profiles.map(p=>p.id===profile.id?{...p,researchAllowed:allowed}:p)}));}}/> Allow curated external research for {profile.name}</label><p>Off by default. External websites have their own privacy policies and navigation. Accompany younger learners. Journal text is not included in this progress view and is never analysed by AI, but is included in private family backups.</p><p>{(family.workspaces??[]).filter(w=>w.child===profile.id&&w.kind!=='journal').length} saved investigations, projects and essays. These show exploration, not mastery grades.</p></div></section>
       <section className="progress-panel"><h3>History & creativity</h3>{extraTopics.map(a=>{const r=records.filter(x=>x.topic===a.topic);return <div className="topic-row" key={a.id}><div><strong>{a.topic}</strong><small>{r.length} recorded attempts</small></div><span>{r.some(x=>x.kind==='creative')?'Creative work saved':assessment(r)}</span></div>;})}</section>
       <div className="section-title">
         <h2>{profile.name}’s learning picture</h2>

@@ -137,6 +137,7 @@ export function FernCompanion({
       );
       return;
     }
+    if (!navigator.onLine) {setError('Online Fern needs an internet connection. Your local activities and read-aloud still work. Nothing has been queued or sent.');return;}
     if (!profile.aiAllowed) {
       setError(
         "A grown-up needs to enable online help in the Parent Area. Read-aloud and word practice work without AI.",

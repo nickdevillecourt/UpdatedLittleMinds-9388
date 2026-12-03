@@ -1,8 +1,11 @@
 # Build progress
-## PWA — in progress
-- Extend the existing web app with standalone manifest/icons and Workbox precaching of built code, local fonts and all educational images.
-- Parent-only installation instructions/button and manual update approval; offline status and explicit online-Fern fallback. No API/conversation runtime cache, no localStorage migration.
-- Verify production service-worker install, genuine offline reload/activity/assets and family persistence; rerun lint/typecheck/build and regressions. HTTPS/top-level published browser is required for device installation; preview iframe is not an installation test.
+## Major five-stage expansion (approved plan: major-expansion-plan.md) — verified
+- Five disjoint challenge lineups for ages 4–16 across six subjects: 11 games and 26 labs, plus shared Story Creator, Writing Studio, art tools and History reference library.
+- Fixed learner switching and separated stage exploration from parent-set starting stages. Verified Chrome profile create/rename/switch/reload, journal and progress isolation, migration, backup and restore.
+- Added private journal, Essay Studio, nine-step projects, portfolio and source-gated History. Verified all 47 direct research URLs, and tested the key workspace flows in Chrome.
+- Played or completed a representative interaction in every catalog activity (39 including shared tools), checked all stage lineups and responsive activity layouts at 390/820/1440px. Lint, 28 unit tests (2,899 assertions), TypeScript and production build passed.
+- Production Chrome verified auto-registration, actual offline reload, gameplay, cached educational art, preserved progress, no cached API, and an update that waits for approval and reloads without data loss.
+- Limits: device installation was not tested; online Fern remains blocked by the Runable gateway's paid-plan requirement. No microphone or speech scoring. Browser-local data does not sync across devices.
 ## Approved expansion — implemented and verified; live AI activation blocked
 - Parent-opted-in online AI approved; profiles and progress remain browser-local. Read-aloud and unscored pronunciation practice approved; microphone, dictation, voice navigation and scoring deferred.
 - Integrated Story themes, essay scaffolds, sentence expansion, History (10 wonders/16 figures/map/timeline), Arts (drawing/matching/patterns/saved art), shared speech and persistent Fern.

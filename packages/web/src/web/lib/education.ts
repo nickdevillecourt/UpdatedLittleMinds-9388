@@ -1,3 +1,4 @@
+import { resourcesFor } from "./history-resources";
 export type Question = { prompt: string; choices: string[]; answer: number; explanation: string };
 export type KnowledgeCard = {
   id: string;
@@ -55,7 +56,7 @@ function wonder(
     facts,
     challenge,
     image: `/education/${id}.jpg`,
-    source,
+    source: resourcesFor(id)[0]?.url ?? source,
     questions: [
       quiz(
         `Where is ${title}?`,
@@ -313,7 +314,7 @@ function person(
     facts,
     challenge,
     image: `/education/${id}.jpg`,
-    source: `https://en.wikipedia.org/wiki/${title.replaceAll(" ", "_")}`,
+    source: resourcesFor(id)[0]?.url ?? "",
     questions: [
       quiz(question, answer, wrong, `${answer}. ${facts[0]}`),
       quiz(
@@ -696,6 +697,12 @@ export const extraTopics = [
     topic: "Wonders & geography",
   },
   { id: "people", title: "People & discoveries", subject: "History", topic: "Historical figures" },
+  {
+    id: "civilisations",
+    title: "Lost civilisations",
+    subject: "History",
+    topic: "Civilisations & evidence",
+  },
   { id: "art-match", title: "Gallery detective", subject: "Arts", topic: "Artists & artworks" },
   {
     id: "art-pattern",

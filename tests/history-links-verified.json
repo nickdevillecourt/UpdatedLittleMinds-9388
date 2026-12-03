@@ -1,0 +1,287 @@
+{
+  "checked": "2026-11-20",
+  "results": [
+    {
+      "url": "https://airandspace.si.edu/explore/stories/amelia-earhart",
+      "status": 200,
+      "final": "https://airandspace.si.edu/explore/stories/amelia-earhart",
+      "title": "Amelia Earhart | National Air and Space Museum"
+    },
+    {
+      "url": "https://airandspace.si.edu/explore/stories/neil-armstrong",
+      "status": 200,
+      "final": "https://airandspace.si.edu/explore/stories/neil-armstrong",
+      "title": "Neil Armstrong | National Air and Space Museum"
+    },
+    {
+      "url": "https://catalogue.museogalileo.it/biography/GalileoGalilei.html",
+      "status": 200,
+      "final": "https://catalogue.museogalileo.it/biography/GalileoGalilei.html",
+      "title": "Museo Galileo - Galileo Galilei"
+    },
+    {
+      "url": "https://colosseo.it/en/area/the-colosseum/",
+      "status": 200,
+      "final": "https://colosseo.it/en/area/the-colosseum/",
+      "title": "The Colosseum - Parco archeologico del Colosseo"
+    },
+    {
+      "url": "https://cudl.lib.cam.ac.uk/collections/newton/1",
+      "status": 200,
+      "final": "https://cudl.lib.cam.ac.uk/collections/newton/1",
+      "title": "Newton Papers"
+    },
+    {
+      "url": "https://edison.rutgers.edu/",
+      "status": 200,
+      "final": "https://edison.rutgers.edu/",
+      "title": "Home"
+    },
+    {
+      "url": "https://galileo.library.rice.edu/",
+      "status": 200,
+      "final": "https://galileo.library.rice.edu/",
+      "title": "The Galileo Project"
+    },
+    {
+      "url": "https://tesla-museum.org/en/nikola-tesla-2/life-and-work/",
+      "status": 200,
+      "final": "https://tesla-museum.org/en/nikola-tesla-2/life-and-work/",
+      "title": "Life and work \u2013 Nikola Tesla Museum"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1114/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/1114/",
+      "title": "Yin Xu - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1336/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/1336/",
+      "title": "Archaeological Sites of the Island of Meroe - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/138/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/138/",
+      "title": "Archaeological Ruins at Moenjodaro - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/15/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/15/",
+      "title": "Aksum - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/198/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/198/",
+      "title": "Cahokia Mounds State Historic Site - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/252/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/252/",
+      "title": "Taj Mahal - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/274/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/274/",
+      "title": "Historic Sanctuary of Machu Picchu - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/278/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/278/",
+      "title": "Babylon - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/326/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/326/",
+      "title": "Petra - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/364/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/364/",
+      "title": "Great Zimbabwe National Monument - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/373/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/373/",
+      "title": "Stonehenge, Avebury and Associated Sites - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/404/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/404/",
+      "title": "Acropolis, Athens - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/438/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/438/",
+      "title": "The Great Wall - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/64/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/64/",
+      "title": "Tikal National Park - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/668/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/668/",
+      "title": "Angkor - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/86/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/86/",
+      "title": "Memphis and its Necropolis \u2013 the Pyramid Fields from Giza to Dahshur - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/91/",
+      "status": 200,
+      "final": "https://whc.unesco.org/en/list/91/",
+      "title": "Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura - UNESCO World Heritage Centre"
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/topics/zg87xnb",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/bitesize/topics/zg87xnb",
+      "title": "Ancient Egypt - KS2 History - BBC Bitesize"
+    },
+    {
+      "url": "https://www.bbc.co.uk/bitesize/topics/zxn3r82",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/bitesize/topics/zxn3r82",
+      "title": "Indus Valley - KS2 History - BBC Bitesize"
+    },
+    {
+      "url": "https://www.bbc.co.uk/history/ancient/cultures/mesopotamia_gallery.shtml",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/history/ancient/cultures/mesopotamia_gallery.shtml",
+      "title": "BBC - History - \n\t\t\t\tAncient History in depth: Mesopotamia"
+    },
+    {
+      "url": "https://www.bbc.co.uk/history/historic_figures/caesar_julius.shtml",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/history/historic_figures/caesar_julius.shtml",
+      "title": "BBC - History - Julius Caesar"
+    },
+    {
+      "url": "https://www.bbc.co.uk/history/historic_figures/cleopatra.shtml",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/history/historic_figures/cleopatra.shtml",
+      "title": "BBC - History - Cleopatra"
+    },
+    {
+      "url": "https://www.bbc.co.uk/history/historic_figures/da_vinci_leonardo.shtml",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/history/historic_figures/da_vinci_leonardo.shtml",
+      "title": "BBC - History - Leonardo da Vinci"
+    },
+    {
+      "url": "https://www.bbc.co.uk/history/historic_figures/polo_marco.shtml",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/history/historic_figures/polo_marco.shtml",
+      "title": "BBC - History - \n\t\t\t\tHistoric Figures: Marco Polo (c.1254 - 1324)"
+    },
+    {
+      "url": "https://www.bbc.co.uk/teach/articles/zh8792p",
+      "status": 200,
+      "final": "https://www.bbc.co.uk/teach/articles/zh8792p",
+      "title": "Timeline of the life of Isaac Newton - BBC Teach"
+    },
+    {
+      "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/",
+      "status": 200,
+      "final": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/",
+      "title": "Stonehenge | History and Stories | English Heritage"
+    },
+    {
+      "url": "https://www.harappa.com/",
+      "status": 200,
+      "final": "https://www.harappa.com/",
+      "title": "Harappa | The Ancient Indus Civilization"
+    },
+    {
+      "url": "https://www.loc.gov/exhibits/1492/",
+      "status": 200,
+      "final": "https://www.loc.gov/exhibits/1492/",
+      "title": "1492: An Ongoing Voyage | Exhibitions - Library of Congress"
+    },
+    {
+      "url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina.html",
+      "status": 200,
+      "final": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina.html",
+      "title": "Sistine Chapel"
+    },
+    {
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "status": 200,
+      "final": "https://www.nasa.gov/mission/apollo-11/",
+      "title": "Apollo 11 - NASA"
+    },
+    {
+      "url": "https://www.nationalgallery.org.uk/artists/leonardo-da-vinci",
+      "status": 200,
+      "final": "https://www.nationalgallery.org.uk/artists/leonardo-da-vinci",
+      "title": "Leonardo da Vinci (1452 - 1519) | National Gallery, London"
+    },
+    {
+      "url": "https://www.nationalgallery.org.uk/artists/michelangelo",
+      "status": 200,
+      "final": "https://www.nationalgallery.org.uk/artists/michelangelo",
+      "title": "Michelangelo (1475 - 1564) | National Gallery, London"
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+      "status": 200,
+      "final": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+      "title": "Marie Curie \u2013 Biographical - NobelPrize.org"
+    },
+    {
+      "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+      "status": 200,
+      "final": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
+      "title": "Albert Einstein \u2013 Biographical - NobelPrize.org"
+    },
+    {
+      "url": "https://www.nps.gov/edis/learn/historyculture/edison-biography.htm",
+      "status": 200,
+      "final": "https://www.nps.gov/edis/learn/historyculture/edison-biography.htm",
+      "title": "Edison Biography - Thomas Edison National Historical Park (U.S. National Park Service)"
+    },
+    {
+      "url": "https://www.nps.gov/grca/learn/nature/geologicformations.htm",
+      "status": 200,
+      "final": "https://www.nps.gov/grca/learn/nature/geologicformations.htm",
+      "title": "Geologic Formations - Grand Canyon National Park (U.S. National Park Service)"
+    },
+    {
+      "url": "https://www.penn.museum/on-view/galleries-exhibitions/egypt-galleries",
+      "status": 200,
+      "final": "https://www.penn.museum/on-view/galleries-exhibitions/egypt-galleries",
+      "title": "Ancient Egypt & Nubia"
+    },
+    {
+      "url": "https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/william-shakespeare/",
+      "status": 200,
+      "final": "https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/william-shakespeare/",
+      "title": "William Shakespeare"
+    },
+    {
+      "url": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890",
+      "status": 200,
+      "final": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890",
+      "title": "The Life of Vincent van Gogh, 1853-1890 - Van Gogh Museum"
+    }
+  ]
+}

@@ -55,7 +55,7 @@ export function ArtsWorld({
         <div>
           <span className="eyebrow">COLOUR · SHAPE · LINE · IMAGINATION</span>
           <h1>Make something only you can make.</h1>
-          <p>Explore famous artworks, play with patterns and create your own masterpiece.</p>
+          <p>Use the shared drawing tools and gallery at any stage, or try the stage challenge above.</p>
         </div>
         <Paintbrush size={42} />
       </div>
@@ -176,9 +176,9 @@ function ArtStudio({
     if (!drawing.current) return;
     const p = point(e);
     setStrokes((v) => {
-      const last = v.at(-1);
+      const last = v[v.length - 1];
       if (!last || last.points.length >= 2000) return v;
-      const previous = last.points.at(-1)!;
+      const previous = last.points[last.points.length - 1]!;
       if (Math.hypot(p[0] - previous[0], p[1] - previous[1]) < 4) return v;
       return [...v.slice(0, -1), { ...last, points: [...last.points, p] }];
     });
@@ -499,7 +499,7 @@ function ArtGallery({
       correct,
       firstTry: tries === 0,
       kind: "practice",
-      level: stage - 1,
+      level: Math.min(2,stage - 1),
       stars: correct ? (tries ? 3 : 5) : tries ? 0 : 1,
     });
     setDone(correct);
@@ -602,7 +602,7 @@ function ArtPatterns({ stage, onRecord }: { stage: Stage; onRecord: RecordFn }) 
       correct: ok,
       firstTry: tries === 0,
       kind: "practice",
-      level: stage - 1,
+      level: Math.min(2,stage - 1),
       stars: ok ? (tries ? 3 : 5) : tries ? 0 : 1,
     });
     setDone(ok);
